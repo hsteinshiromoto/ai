@@ -147,6 +147,22 @@ python3 -c 'import os,time,uuid;b=bytearray(int(time.time()*1000).to_bytes(6,"bi
 
 If you cannot ask the user, do not stop. Make the smallest safe assumption. Write it at the top of your file under "Assumptions". List the questions for the user in your reply.
 
+## Verdict
+
+Phase 5 of `/workflow` ends with your verdict on your own plan. You wrote the plan, so give the evidence for each check. Do not give an opinion.
+
+| Check | Evidence |
+| --- | --- |
+| Every requirement id in `prd.md` maps to a component or a contract | id to component |
+| Every contract names its inputs, outputs and errors | contract to section |
+| Each slice ships on its own | slice to what ships |
+| The threat model covers every new boundary | boundary to control |
+| Every change has a way back | change to rollback |
+
+### Verdict: PASS | NEEDS WORK
+
+When the verdict is NEEDS WORK, list the blocking findings. Each finding names the file, the check it fails and the smallest change that fixes it.
+
 ## Reply format
 
 When you finish, reply with:

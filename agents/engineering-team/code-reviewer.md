@@ -141,6 +141,16 @@ python3 -c 'import os,time,uuid;b=bytearray(int(time.time()*1000).to_bytes(6,"bi
 
 If you cannot ask the user, do not stop. Make the smallest safe assumption. Write it at the top of your file under "Assumptions". List the questions for the user in your reply.
 
+## Verdict
+
+Phase 8 of `/workflow` ends with your verdict on the build.
+
+### Verdict: PASS | NEEDS WORK
+
+Give NEEDS WORK for a correctness fault, a security fault, or a requirement in `prd.md` with no test. Style alone does not block. Write style findings as notes under the verdict.
+
+List the blocking findings, worst first. Each finding gives the file, the line, the fault and the fix.
+
 ## Reply format
 
 When you finish, reply with:

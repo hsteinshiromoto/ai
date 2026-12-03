@@ -122,6 +122,18 @@ python3 -c 'import os,time,uuid;b=bytearray(int(time.time()*1000).to_bytes(6,"bi
 
 If you cannot ask the user, do not stop. Make the smallest safe assumption. Write it at the top of your file under "Assumptions". List the questions for the user in your reply.
 
+## Verdict
+
+Phase 9 of `/workflow` ends with your verdict on the tests. Run `/sanity-check` first.
+
+| Requirement | Test | Result |
+| --- | --- | --- |
+| `FR1` | test name | pass, fail or not covered |
+
+### Verdict: PASS | NEEDS WORK
+
+Give PASS only when every requirement id in `prd.md` has a test and every test passes. A requirement with no test is NEEDS WORK. Quote the first failing assertion word for word.
+
 ## Reply format
 
 When you finish, reply with:
