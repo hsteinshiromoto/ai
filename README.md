@@ -8,6 +8,7 @@ AI agents as personas, grouped into teams. Each agent is a [Claude Code subagent
 | --- | --- | --- |
 | [Product](agents/product-team/README.md) | product-manager, ux-researcher, product-designer, tech-lead, product-analyst, qa-engineer, product-marketing-manager | `docs/product/<feature-slug>/` |
 | [Strategy](agents/strategy-team/README.md) | mckinsey-consultant, bcg-consultant, bain-consultant | `docs/strategy/<engagement-slug>/` |
+| [Engineering](agents/engineering-team/README.md) | solutions-architect, software-architect, delivery-lead, backend-engineer, frontend-engineer, data-engineer, ai-engineer, ml-engineer, devops-engineer, security-engineer, code-reviewer, sentry-triage | `docs/engineering/<change-slug>/` |
 
 ## Templates
 
@@ -67,6 +68,10 @@ home.file.".claude/agents/strategy-team" = {
   source = "${inputs.ai}/agents/strategy-team";
   recursive = true;
 };
+home.file.".claude/agents/engineering-team" = {
+  source = "${inputs.ai}/agents/engineering-team";
+  recursive = true;
+};
 home.file.".claude/templates" = {
   source = "${inputs.ai}/templates";
   recursive = true;
@@ -86,6 +91,8 @@ Use the product-manager agent to write a brief for bulk invoice export.
 ```
 
 A subagent cannot call another subagent. The main session runs the team workflow. Each team README gives the workflow and example prompts.
+
+Some agents need an MCP server. The `sentry-triage` agent reads Sentry and writes Jira tickets, so it has no `tools` field and inherits every tool of the session. Connect the Sentry and Atlassian MCP servers before you call it.
 
 ## Add a persona
 
