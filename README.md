@@ -10,6 +10,14 @@ AI agents as personas, grouped into teams. Each agent is a [Claude Code subagent
 | [Strategy](agents/strategy-team/README.md) | mckinsey-consultant, bcg-consultant, bain-consultant | `docs/strategy/<engagement-slug>/` |
 | [Engineering](agents/engineering-team/README.md) | solutions-architect, software-architect, delivery-lead, backend-engineer, frontend-engineer, data-engineer, ai-engineer, ml-engineer, devops-engineer, security-engineer, code-reviewer, sentry-triage | `docs/engineering/<change-slug>/` |
 
+## Workflows
+
+| Workflow | Does |
+| --- | --- |
+| [`sentry-to-jira.md`](workflows/sentry-to-jira.md) | Turns a Sentry issue into a standalone Jira bug, with the Component, the `sentry` label and the cross-team link |
+
+A workflow is a runbook for the main Claude Code session, not an agent. Read it, replace the placeholders, and run the steps.
+
 ## Templates
 
 | Template | Used by |
