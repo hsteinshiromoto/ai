@@ -18,47 +18,29 @@ AI agents as personas, grouped into teams. Each agent is a [Claude Code subagent
 
 A workflow is a runbook for the main Claude Code session, not an agent. Read it, replace the placeholders, and run the steps.
 
+## Commands
+
+| Command | Does |
+| --- | --- |
+| [`/workflow`](commands/workflow.md) | Runs the product and engineering personas through 12 phases, one phase per invocation |
+| [`/design-thinking`](commands/design-thinking.md) | Runs the Stanford d.school 5-stage process on a problem |
+
+A command runs in the main session, because only the main session can spawn subagents. `/workflow` owns the phase map: the team READMEs describe their teams, but the command decides the sequence.
+
 ## Templates
 
 | Template | Used by |
 | --- | --- |
 | [`ProductRequirementsDocument.md`](templates/ProductRequirementsDocument.md) | product-manager, for `prd.md` |
 | [`PLAN.md`](templates/PLAN.md) | tech-lead, for `tech-plan.md` |
-| [`DesignThinkingTeam.md`](templates/DesignThinkingTeam.md) | A design-thinking facilitator agent, as its operating manual |
+| [`DesignThinkingTeam.md`](templates/DesignThinkingTeam.md) | The `/design-thinking` command, as its operating manual |
 | [`persona.md`](templates/persona.md) | You, to add a new persona |
 
 The agents read the templates from `~/.claude/templates/`. Install the templates together with the agents.
 
 ## Install
 
-### For all your projects
-
-1. Clone the repository.
-2. Link each agent file into `~/.claude/agents/`.
-3. Link each template into `~/.claude/templates/`.
-
-```sh
-git clone https://github.com/hsteinshiromoto/ai.git
-cd ai
-mkdir -p ~/.claude/agents ~/.claude/templates
-for f in "$PWD"/agents/*/*.md; do
-  [ "$(basename "$f")" = README.md ] && continue
-  ln -sf "$f" ~/.claude/agents/
-done
-for f in "$PWD"/templates/*.md; do
-  ln -sf "$f" ~/.claude/templates/
-done
-```
-
-If `~/.claude/agents` or `~/.claude/templates` is a symlink to another repository, the loops write into that repository. Remove the symlink first, and make a real folder.
-
-Run the loops again after `git pull` if the pull adds new files.
-
-### For one project
-
-Copy the agent files into the `.claude/agents/` folder of the project. Copy the templates into `~/.claude/templates/`.
-
-### With Nix Home Manager
+Home Manager is the install path. It is declarative, so a `git pull` and a rebuild replace every file.
 
 ```nix
 # flake.nix
@@ -72,10 +54,6 @@ home.file.".claude/agents/product-team" = {
   source = "${inputs.ai}/agents/product-team";
   recursive = true;
 };
-home.file.".claude/agents/strategy-team" = {
-  source = "${inputs.ai}/agents/strategy-team";
-  recursive = true;
-};
 home.file.".claude/agents/engineering-team" = {
   source = "${inputs.ai}/agents/engineering-team";
   recursive = true;
@@ -84,7 +62,32 @@ home.file.".claude/templates" = {
   source = "${inputs.ai}/templates";
   recursive = true;
 };
+home.file.".claude/commands/workflow.md".source = "${inputs.ai}/commands/workflow.md";
+home.file.".claude/commands/design-thinking.md".source = "${inputs.ai}/commands/design-thinking.md";
 ```
+
+The strategy team is not in that list. Three consultant personas in every session give Claude three more descriptions to route against, for work you do a few times a year. Copy them into a project when you need them.
+
+### For one project
+
+Copy the agent files into the `.claude/agents/` folder of the project. Copy the templates into `~/.claude/templates/`, because every persona reads them from there.
+
+### Without Nix
+
+```sh
+git clone https://github.com/hsteinshiromoto/ai.git
+cd ai
+mkdir -p ~/.claude/agents ~/.claude/templates ~/.claude/commands
+for f in "$PWD"/agents/product-team/*.md "$PWD"/agents/engineering-team/*.md; do
+  [ "$(basename "$f")" = README.md ] && continue
+  ln -sf "$f" ~/.claude/agents/
+done
+for f in "$PWD"/templates/*.md "$PWD"/commands/*.md; do
+  case "$f" in *commands*) ln -sf "$f" ~/.claude/commands/;; *) ln -sf "$f" ~/.claude/templates/;; esac
+done
+```
+
+If `~/.claude/agents` or `~/.claude/templates` is a symlink to another repository, the loops write into that repository. Remove the symlink first, and make a real folder. Run the loops again after a `git pull` that adds files.
 
 ### Check the install
 
@@ -104,10 +107,23 @@ Some agents need an MCP server. The `sentry-triage` agent reads Sentry and write
 
 ## Add a persona
 
-1. Copy `templates/persona.md` into the team folder.
+1. Copy `templates/persona.md` into the team folder. Name the file after the agent: `name` must match the filename.
 2. Give the agent a unique `name`. Claude Code loads agents by `name`, not by folder.
 3. Write a `description` that names the tasks for the agent.
 4. Copy the shared sections from another agent in the same team.
+5. Run `python3 scripts/validate_agents.py`.
+
+## Checks
+
+`.github/workflows/validate.yml` runs on every push and pull request.
+
+`scripts/validate_agents.py` fails the build on malformed frontmatter, a missing or duplicate `name`, a `name` that does not match the filename, a missing `description`, or a missing section. Every persona carries these seven sections:
+
+`Persona`, `Beliefs`, `How you work`, `Shared workspace`, `When information is missing`, `Reply format`, `Writing style`.
+
+Four personas carry one more, because `/workflow` reads it and branches on it: `software-architect`, `code-reviewer` and `qa-engineer` carry `Verdict`, and `product-manager` carries `Triage`.
+
+Vale checks the prose against the three rules in `styles/STE/`. Only the filler rule fails the build; sentence length and passive voice report as warnings.
 
 ## Licence
 
