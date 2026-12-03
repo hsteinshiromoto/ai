@@ -76,9 +76,13 @@ Delete or rewrite:
 
 **Use the plain word.** *authored* → wrote. *relocated* → moved. *utilized* → used. *attempted* → tried. *passed away* → died. *garnered* → got, won. *showcased* → showed. *underscored* → showed.
 
+<!-- vale STE.Slop = NO -->
 **Cut the signature vocabulary** unless it is the precise word: *delve, intricate, pivotal, crucial, robust, vibrant, tapestry, landscape* (abstract), *realm, testament, meticulous, commendable, interplay, bolstered, fostering, enhance, valuable insights, deep dive, align with, harness the power, cutting-edge, in today's digital landscape.*
+<!-- vale STE.Slop = YES -->
 
+<!-- vale STE.Slop = NO -->
 **Watch the current set as well, not only the famous one.** The 2024 list decayed: *delve* in arXiv abstracts went 0.04% (2022) to 0.35% (2024) to 0.02% (2026), below where it started. The 2026 replacements are *underexplored, grounded, aligns, synthesizes, reproducible, structurally.* The list moves every year; treat any fixed word list here as dated.
+<!-- vale STE.Slop = YES -->
 
 **Keep the things models avoid. Never add them.** Human writing carries more of these, so leaving the author's alone helps as much as deleting tells does. The verb is *keep*, not *restore*: a superlative and a hedge are both claims, and writing one in breaks the scope rule above.
 

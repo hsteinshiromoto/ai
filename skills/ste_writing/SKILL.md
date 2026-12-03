@@ -13,13 +13,17 @@ WORDS
 - Use one name for one thing. Do not call the same item by two different names.
 - Use the short common word: start (not begin/commence/initiate), use (not utilize/leverage), help (not facilitate), make sure (not ensure), before (not prior to), after (not subsequent to), about (not regarding/concerning), get (not obtain/acquire), show (not demonstrate), also (not additionally/furthermore/moreover).
 - Give each word one meaning. "fall" means to move down, not to decrease.
+<!-- vale STE.Slop = NO -->
 - No marketing adjectives: seamless, robust, powerful, cutting-edge, effortless, world-class, next-generation, revolutionary.
+<!-- vale STE.Slop = YES -->
 - American spelling.
 
 VERBS
 - Active voice. "the parser reads the file", not "the file is read by the parser".
 - Use a verb for an action. "analyze the log", not "perform an analysis of the log".
+<!-- vale STE.Slop = NO -->
 - No stacked auxiliaries. Not "it is important to note that this may help to improve". Write "this improves X".
+<!-- vale STE.Slop = YES -->
 - No "-ing" main verb where a simple tense works.
 
 SENTENCES

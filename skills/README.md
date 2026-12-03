@@ -2,6 +2,8 @@
 
 The user's Claude skills. Each folder holds one skill. Each skill has a `SKILL.md` file and the files that the skill reads.
 
+These skills lived in `hsteinshiromoto/skills` until 2026-12-03. That repository is archived. The history of each skill up to that date is there, and it stays readable. It could not come across: this repository uses the sha256 object format and the old one uses sha1, and git cannot fetch between the two.
+
 ## Skills
 
 | Skill | Use it for | Main dependencies |
@@ -10,6 +12,7 @@ The user's Claude skills. Each folder holds one skill. Each skill has a `SKILL.m
 | [`coding-standards`](coding-standards/SKILL.md) | The user's conventions: Unix philosophy, implementation style, Python rules, git branch names and a new `.gitignore`. | `sanity_check` skill, `uv`, `ruff` |
 | [`drawio-floorplan`](drawio-floorplan/SKILL.md) | Draw an architectural floor plan to scale in draw.io, check it against a brief, edit it with locks, or export it to PDF, DXF or GLB. | Python 3, draw.io |
 | [`grill-me`](grill-me/SKILL.md) | A relentless interview that sharpens a plan or a design. Each question is an AskUserQuestion dialog. | `mattpocock-skills:grilling`, AskUserQuestion tool |
+| [`handover`](handover/SKILL.md) | Write the state of a session into `.claude/handovers/`, so that the next session can continue without the transcript. | `jq`, `handover.sh` and `filter.jq` in this folder |
 | [`home-diy-job`](home-diy-job/SKILL.md) | Plan a small home installation or repair in NSW: equipment, fasteners, parts, licensed-work check, safety, steps, time, cost and suppliers. | `grill-me` skill, web search, private `inventory` repository |
 | [`humanize`](humanize/SKILL.md) | Remove the signs of AI writing from prose. | Python 3 |
 | [`jira`](jira/SKILL.md) | Create, update, transition, comment on, search and view Jira tickets. | Jira MCP server |
@@ -69,6 +72,15 @@ Required:
 - The `mattpocock-skills` plugin, for `mattpocock-skills:grilling`. `grill-me` replaces the output format of that skill and keeps its method.
 
 `disable-model-invocation` is set, so Claude does not load `grill-me` on its own. The "Agent Workflow" rule of the user's global `CLAUDE.md` makes it fire, or you run `/grill-me`.
+
+### handover
+
+Required:
+
+- `jq`. `handover.sh` filters the transcript with `filter.jq` before it gives the transcript to the writer.
+- `Handover.md`, beside `SKILL.md`. It is the template, and the skill stops when it is absent.
+
+The hook form of the skill is `handover.sh`. `~/.config/nix` registers it on `SessionEnd` and `PreCompact`. The skill also runs on its own as `/handover`.
 
 ### home-diy-job
 
@@ -155,11 +167,9 @@ Some skills contain content for one user. Change this content before another per
 
 ### Claude Code with nix
 
-The user's nix configuration links each skill folder into `~/.claude/skills/`. The file is `modules/features/home/claude.nix` in `~/.config/nix`. It holds one `home.file.".claude/skills/<name>".source = repoSkill "<name>";` line for each folder. Add a line for a new folder, then rebuild.
+The user's nix configuration reads this repository through the `claude-agents` flake input and links each skill folder into `~/.claude/skills/`. The file is `modules/features/home/claude.nix` in `~/.config/nix`. It holds one `home.file.".claude/skills/<name>".source = repoSkill "<name>";` line for each folder. Add a line for a new folder, then rebuild.
 
-The links are out-of-store symlinks. A change in this repository takes effect in the next session. A rebuild is necessary only for a new folder or a deleted folder.
-
-A home-manager activation step clones this repository into `~/Projects/skills` when the folder is not there, so a new host needs no manual clone. The step does not pull. This repository is a working tree, and an automatic pull on each rebuild can fight a change that you did not commit.
+The link points into the Nix store, so a change must be committed and pushed before a rebuild can see it. `make build` runs `nix flake update claude-agents` first, so each rebuild carries the head of `main`. The lock still records the exact tree, so a past generation stays readable.
 
 ### Claude Code without nix
 
@@ -168,9 +178,9 @@ A home-manager activation step clones this repository into `~/Projects/skills` w
 3. Start a new Claude Code session.
 
 ```sh
-git clone https://github.com/hsteinshiromoto/skills.git
+git clone https://github.com/hsteinshiromoto/ai.git
 mkdir -p ~/.claude/skills
-for skill in skills/*/; do ln -s "$(pwd)/$skill" ~/.claude/skills/; done
+for skill in ai/skills/*/; do ln -s "$(pwd)/$skill" ~/.claude/skills/; done
 ```
 
 ### claude.ai

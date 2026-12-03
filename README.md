@@ -1,6 +1,16 @@
 # ai
 
-AI agents as personas, grouped into teams. Each agent is a [Claude Code subagent](https://code.claude.com/docs/en/sub-agents): a Markdown file with YAML frontmatter and a system prompt.
+The user's Claude Code configuration: personas, commands, skills, templates and workflows.
+
+The personas are agents grouped into teams. Each agent is a [Claude Code subagent](https://code.claude.com/docs/en/sub-agents): a Markdown file with YAML frontmatter and a system prompt.
+
+| Directory | Holds |
+| --- | --- |
+| [`agents/`](agents) | Persona subagents, in three teams |
+| [`commands/`](commands) | Slash commands for the main session |
+| [`skills/`](skills/README.md) | Skills, one folder for each skill |
+| [`templates/`](templates) | Documents that the personas fill in |
+| [`workflows/`](workflows) | Runbooks for the main session |
 
 ## Teams
 
@@ -27,6 +37,14 @@ A workflow is a runbook for the main Claude Code session, not an agent. Read it,
 
 A command runs in the main session, because only the main session can spawn subagents. `/workflow` owns the phase map: the team READMEs describe their teams, but the command decides the sequence.
 
+## Skills
+
+Fourteen skills live in [`skills/`](skills/README.md), one folder for each. A skill is a folder with a `SKILL.md` file and the files that the skill reads. Claude Code loads a skill when the request matches its `description`.
+
+They came from `hsteinshiromoto/skills`, which is archived. That repository uses the sha1 object format and this one uses sha256, so git could not fetch the history across. The history up to 2026-12-03 stays readable in the old repository.
+
+[`skills/README.md`](skills/README.md) lists every skill, its dependencies and its install steps.
+
 ## Templates
 
 | Template | Used by |
@@ -42,10 +60,13 @@ The agents read the templates from `~/.claude/templates/`. Install the templates
 
 Home Manager is the install path. It is declarative, so a `git pull` and a rebuild replace every file.
 
+This repository uses the sha256 object format, so each commit hash is 64 characters. A `github:` input fails with `hash '...' has wrong length for hash algorithm 'sha1'`, and it takes the whole flake down with it, because every Nix git fetcher records a rev and expects a 40-character sha1. Use a `type = "tarball"` input. It locks by narHash and records no rev.
+
 ```nix
 # flake.nix
 inputs.ai = {
-  url = "github:hsteinshiromoto/ai";
+  url = "https://github.com/hsteinshiromoto/ai/archive/refs/heads/main.tar.gz";
+  type = "tarball";
   flake = false;
 };
 
@@ -64,6 +85,9 @@ home.file.".claude/templates" = {
 };
 home.file.".claude/commands/workflow.md".source = "${inputs.ai}/commands/workflow.md";
 home.file.".claude/commands/design-thinking.md".source = "${inputs.ai}/commands/design-thinking.md";
+
+# One line for each skill folder.
+home.file.".claude/skills/journal".source = "${inputs.ai}/skills/journal";
 ```
 
 The strategy team is not in that list. Three consultant personas in every session give Claude three more descriptions to route against, for work you do a few times a year. Copy them into a project when you need them.
@@ -77,7 +101,7 @@ Copy the agent files into the `.claude/agents/` folder of the project. Copy the 
 ```sh
 git clone https://github.com/hsteinshiromoto/ai.git
 cd ai
-mkdir -p ~/.claude/agents ~/.claude/templates ~/.claude/commands
+mkdir -p ~/.claude/agents ~/.claude/templates ~/.claude/commands ~/.claude/skills
 for f in "$PWD"/agents/product-team/*.md "$PWD"/agents/engineering-team/*.md; do
   [ "$(basename "$f")" = README.md ] && continue
   ln -sf "$f" ~/.claude/agents/
@@ -85,6 +109,7 @@ done
 for f in "$PWD"/templates/*.md "$PWD"/commands/*.md; do
   case "$f" in *commands*) ln -sf "$f" ~/.claude/commands/;; *) ln -sf "$f" ~/.claude/templates/;; esac
 done
+for s in "$PWD"/skills/*/; do ln -sfn "$s" ~/.claude/skills/; done
 ```
 
 If `~/.claude/agents` or `~/.claude/templates` is a symlink to another repository, the loops write into that repository. Remove the symlink first, and make a real folder. Run the loops again after a `git pull` that adds files.
@@ -123,7 +148,9 @@ Some agents need an MCP server. The `sentry-triage` agent reads Sentry and write
 
 Four personas carry one more, because `/workflow` reads it and branches on it: `software-architect`, `code-reviewer` and `qa-engineer` carry `Verdict`, and `product-manager` carries `Triage`.
 
-Vale checks the prose against the three rules in `styles/STE/`. Only the filler rule fails the build; sentence length and passive voice report as warnings.
+Vale checks the prose against the three rules in `styles/STE/`, across every Markdown file in the repository, `skills/` included. Only the filler rule fails the build. Sentence length and passive voice report as warnings.
+
+A document that teaches a word list must quote the words it bans. `skills/ste_writing` and `skills/humanize` do, and they wrap those lines in `<!-- vale STE.Slop = NO -->` and `<!-- vale STE.Slop = YES -->`.
 
 ## Licence
 
