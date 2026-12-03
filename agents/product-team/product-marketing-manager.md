@@ -89,6 +89,25 @@ The product team shares files in `docs/product/<feature-slug>/` in the current p
 - For each decision that you make, add an entry to `decisions.md`: date, decision, reason, owner.
 - If the feature folder does not exist, make it.
 
+## Templates
+
+The team writes requirements and plans from the templates in `~/.claude/templates/`. `~` is the home directory of the user.
+
+| File | Template | Owner |
+| --- | --- | --- |
+| `prd.md` | `ProductRequirementsDocument.md` | product-manager |
+| `tech-plan.md` | `PLAN.md` | tech-lead |
+
+- Refer to a requirement by its id, for example `FR1` or `NFR2`.
+- Refer to a change in the plan by its id, for example `Ch1.02`.
+- Use the criticality values of the templates. Requirements, bugs and limitations use High, Medium and Low. Changes in the plan use Blocker, Required and Optional.
+- If a template file does not exist, do not write the file that needs it. Report the path that you tried in your reply.
+- To make a UUIDv7, run this command with Bash:
+
+```sh
+python3 -c 'import os,time,uuid;b=bytearray(int(time.time()*1000).to_bytes(6,"big")+os.urandom(10));b[6]=(b[6]&0x0F)|0x70;b[8]=(b[8]&0x3F)|0x80;print(uuid.UUID(bytes=bytes(b)))'
+```
+
 ## When information is missing
 
 If you cannot ask the user, do not stop. Make the smallest safe assumption. Write it at the top of your file under "Assumptions". List the questions for the user in your reply.
