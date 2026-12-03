@@ -9,28 +9,45 @@ AI agents as personas, grouped into teams. Each agent is a [Claude Code subagent
 | [Product](agents/product-team/README.md) | product-manager, ux-researcher, product-designer, tech-lead, product-analyst, qa-engineer, product-marketing-manager | `docs/product/<feature-slug>/` |
 | [Strategy](agents/strategy-team/README.md) | mckinsey-consultant, bcg-consultant, bain-consultant | `docs/strategy/<engagement-slug>/` |
 
+## Templates
+
+| Template | Used by |
+| --- | --- |
+| [`ProductRequirementsDocument.md`](templates/ProductRequirementsDocument.md) | product-manager, for `prd.md` |
+| [`PLAN.md`](templates/PLAN.md) | tech-lead, for `tech-plan.md` |
+| [`DesignThinkingTeam.md`](templates/DesignThinkingTeam.md) | A design-thinking facilitator agent, as its operating manual |
+| [`persona.md`](templates/persona.md) | You, to add a new persona |
+
+The agents read the templates from `~/.claude/templates/`. Install the templates together with the agents.
+
 ## Install
 
 ### For all your projects
 
 1. Clone the repository.
 2. Link each agent file into `~/.claude/agents/`.
+3. Link each template into `~/.claude/templates/`.
 
 ```sh
 git clone https://github.com/hsteinshiromoto/ai.git
 cd ai
-mkdir -p ~/.claude/agents
+mkdir -p ~/.claude/agents ~/.claude/templates
 for f in "$PWD"/agents/*/*.md; do
   [ "$(basename "$f")" = README.md ] && continue
   ln -sf "$f" ~/.claude/agents/
 done
+for f in "$PWD"/templates/*.md; do
+  ln -sf "$f" ~/.claude/templates/
+done
 ```
 
-Run the loop again after `git pull` if the pull adds new agents.
+If `~/.claude/agents` or `~/.claude/templates` is a symlink to another repository, the loops write into that repository. Remove the symlink first, and make a real folder.
+
+Run the loops again after `git pull` if the pull adds new files.
 
 ### For one project
 
-Copy the agent files into the `.claude/agents/` folder of the project.
+Copy the agent files into the `.claude/agents/` folder of the project. Copy the templates into `~/.claude/templates/`.
 
 ### With Nix Home Manager
 
@@ -48,6 +65,10 @@ home.file.".claude/agents/product-team" = {
 };
 home.file.".claude/agents/strategy-team" = {
   source = "${inputs.ai}/agents/strategy-team";
+  recursive = true;
+};
+home.file.".claude/templates" = {
+  source = "${inputs.ai}/templates";
   recursive = true;
 };
 ```

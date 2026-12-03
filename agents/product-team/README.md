@@ -31,7 +31,7 @@ flowchart LR
 
 1. **Frame.** The product-manager writes `brief.md`.
 2. **Discover.** The ux-researcher and the product-analyst work in parallel. They supply evidence, the baseline and the sizing.
-3. **Define.** The product-manager writes `prd.md`. The qa-engineer reviews the acceptance criteria.
+3. **Define.** The product-manager writes `prd.md`. The qa-engineer reviews the Verification field of each requirement.
 4. **Design and plan.** The product-designer, the tech-lead and the product-analyst work in parallel.
 5. **Validate.** The ux-researcher tests the design. The qa-engineer writes the test plan.
 6. **Launch.** The product-marketing-manager writes `launch.md`. The qa-engineer writes the readiness report.
@@ -41,6 +41,17 @@ A subagent cannot call another subagent. The main Claude Code session runs the w
 ## Shared workspace
 
 The agents share files in `docs/product/<feature-slug>/` in your project. Each agent reads all files in the folder before it starts. Each agent edits only the files that it owns.
+
+## Templates
+
+Two files follow the templates in [`templates/`](../../templates). The agents read the templates from `~/.claude/templates/`, so install them first (see the [main README](../../README.md#install)).
+
+| File | Template | Owner |
+| --- | --- | --- |
+| `prd.md` | [`ProductRequirementsDocument.md`](../../templates/ProductRequirementsDocument.md) | product-manager |
+| `tech-plan.md` | [`PLAN.md`](../../templates/PLAN.md) | tech-lead |
+
+The ids connect the files. The PRD gives each requirement an id (`FR1`, `NFR1`) and Gherkin scenarios. The plan links each change (`Ch1.01`) to requirement ids and copies their scenarios. The test plan maps each test case to both ids.
 
 ## Example prompts
 
