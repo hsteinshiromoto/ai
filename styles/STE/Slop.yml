@@ -1,0 +1,15 @@
+extends: existence
+message: "'%s' is filler. Cut it, or name the thing it stands for."
+level: error
+ignorecase: true
+tokens:
+  - delve
+  - seamless(ly)?
+  - cutting[- ]edge
+  - game[- ]changer
+  - best[- ]in[- ]class
+  - unlock the power
+  - tapestry
+  - it is important to note
+  - it's worth noting
+  - in today's [a-z-]+ world

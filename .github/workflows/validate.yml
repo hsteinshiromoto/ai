@@ -1,0 +1,30 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  personas:
+    name: personas
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the checker
+        run: python3 scripts/validate_agents.py --self-test
+      - name: Check every persona
+        run: python3 scripts/validate_agents.py
+
+  prose:
+    name: prose
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: vale-cli/vale-action@v3
+        with:
+          fail_on_error: true
+          filter_mode: nofilter

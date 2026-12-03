@@ -1,0 +1,6 @@
+extends: existence
+message: "This sentence runs past 25 words. Split it."
+level: warning
+scope: sentence
+raw:
+  - '(?:\S+\s+){25,}\S+'
