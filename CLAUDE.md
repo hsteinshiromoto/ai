@@ -4,11 +4,12 @@ Instructions for Claude when it works in this repository.
 
 ## Repository
 
-This is a public repository. Anyone can read it. It holds five kinds of thing, and each kind installs into a different place under `~/.claude/`.
+This is a public repository. Anyone can read it. It holds six kinds of thing, and each kind installs into a different place under `~/.claude/`.
 
 | Directory | Holds | Installs into |
 | --- | --- | --- |
 | `agents/` | Persona subagents, grouped into teams | `~/.claude/agents/<team>/` |
+| `global/` | The global `CLAUDE.md` | `~/.claude/CLAUDE.md` |
 | `commands/` | Slash commands for the main session | `~/.claude/commands/` |
 | `skills/` | Skills, one folder for each skill | `~/.claude/skills/<skill>/` |
 | `templates/` | Documents that the personas fill in | `~/.claude/templates/` |

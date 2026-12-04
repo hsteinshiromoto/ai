@@ -7,6 +7,7 @@ The personas are agents grouped into teams. Each agent is a [Claude Code subagen
 | Directory | Holds |
 | --- | --- |
 | [`agents/`](agents) | Persona subagents, in three teams |
+| [`global/`](global) | The global `CLAUDE.md`, the rules for every session |
 | [`commands/`](commands) | Slash commands for the main session |
 | [`skills/`](skills/README.md) | Skills, one folder for each skill |
 | [`templates/`](templates) | Documents that the personas fill in |
@@ -89,6 +90,7 @@ home.file.".claude/templates" = {
   recursive = true;
 };
 home.file.".claude/commands".source = "${inputs.ai}/commands";
+home.file.".claude/CLAUDE.md".source = "${inputs.ai}/global/CLAUDE.md";
 
 # One line for each skill folder.
 home.file.".claude/skills/journal".source = "${inputs.ai}/skills/journal";
@@ -114,6 +116,7 @@ for f in "$PWD"/templates/*.md "$PWD"/commands/*.md; do
   case "$f" in *commands*) ln -sf "$f" ~/.claude/commands/;; *) ln -sf "$f" ~/.claude/templates/;; esac
 done
 for s in "$PWD"/skills/*/; do ln -sfn "$s" ~/.claude/skills/; done
+ln -sf "$PWD/global/CLAUDE.md" ~/.claude/CLAUDE.md
 ```
 
 If `~/.claude/agents` or `~/.claude/templates` is a symlink to another repository, the loops write into that repository. Remove the symlink first, and make a real folder. Run the loops again after a `git pull` that adds files.
