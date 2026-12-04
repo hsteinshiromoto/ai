@@ -1,4 +1,3 @@
-
 ---
 description: "Score a prompt against the Claude prompt engineering practices"
 ---
