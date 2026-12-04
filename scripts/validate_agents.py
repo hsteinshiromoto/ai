@@ -13,6 +13,8 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+import yaml
+
 # Every persona carries these. The list is the intersection of the headings
 # present in all 22 files, not an aspiration: a heading nothing uses is not a
 # convention.
@@ -38,15 +40,17 @@ GATE_SECTIONS: dict[str, str] = {
 def read_frontmatter(text: str) -> dict[str, str]:
     """Return the YAML frontmatter of a persona as flat key to value pairs.
 
-    Only top level `key: value` lines are read. The personas use no nested
-    frontmatter, so a YAML parser would be a dependency for nothing.
-
     Args:
         text: The full contents of a persona file.
 
     Returns:
-        The frontmatter keys and their unquoted values. Empty when the file
+        The frontmatter keys and their values, as strings. Empty when the file
         opens with no `---` delimiter.
+
+    Raises:
+        ValueError: The frontmatter is not valid YAML. An unquoted value that
+            holds a colon and a space does this. Claude Code tolerates it and
+            Vale stops with exit code 2, so only a real parser catches it.
 
     Example:
         >>> read_frontmatter("---\\nname: tech-lead\\n---\\n# Tech lead\\n")
@@ -57,13 +61,13 @@ def read_frontmatter(text: str) -> dict[str, str]:
     end = text.find("\n---", 4)
     if end == -1:
         return {}
-    fields: dict[str, str] = {}
-    for line in text[4:end].splitlines():
-        if line.startswith((" ", "-")) or ":" not in line:
-            continue
-        key, _, value = line.partition(":")
-        fields[key.strip()] = value.strip().strip('"').strip("'")
-    return fields
+    try:
+        parsed = yaml.safe_load(text[4:end])
+    except yaml.YAMLError as error:
+        raise ValueError(str(error).replace("\n", " ")) from error
+    if not isinstance(parsed, dict):
+        raise ValueError("the frontmatter is not a mapping")
+    return {str(key): "" if value is None else str(value) for key, value in parsed.items()}
 
 
 def check_persona(path: Path, seen: dict[str, Path]) -> list[str]:
@@ -82,7 +86,11 @@ def check_persona(path: Path, seen: dict[str, Path]) -> list[str]:
         []
     """
     text = path.read_text(encoding="utf-8")
-    fields = read_frontmatter(text)
+    try:
+        fields = read_frontmatter(text)
+    except ValueError as error:
+        return [f"the frontmatter is not valid YAML: {error}"]
+
     failures: list[str] = []
 
     name = fields.get("name", "")
@@ -136,6 +144,26 @@ def main() -> int:
     return 0
 
 
+def require(condition: bool, message: str) -> None:
+    """Stop the self-test when a condition does not hold.
+
+    A bare `assert` disappears under `python -O`, which would make the
+    self-test pass without testing anything.
+
+    Args:
+        condition: The result that must be true.
+        message: What the condition proves, used as the error text.
+
+    Raises:
+        AssertionError: The condition is false.
+
+    Example:
+        >>> require(1 == 1, "one equals one")
+    """
+    if not condition:
+        raise AssertionError(message)
+
+
 def self_test() -> int:
     """Check the checker against a good file and three broken ones.
 
@@ -144,29 +172,46 @@ def self_test() -> int:
     """
     import tempfile
 
-    good = (
-        "---\nname: tech-lead\ndescription: A persona.\n---\n"
-        + "\n".join(REQUIRED_SECTIONS)
-        + "\n"
-    )
+    header = "---\nname: tech-lead\ndescription: A persona.\n---\n"
+    good = header + "\n".join(REQUIRED_SECTIONS) + "\n"
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "tech-lead.md"
 
         path.write_text(good, encoding="utf-8")
-        assert check_persona(path, {}) == [], "a complete persona must pass"
+        require(check_persona(path, {}) == [], "a complete persona must pass")
 
-        assert read_frontmatter("# no frontmatter\n") == {}
-        assert read_frontmatter(good)["name"] == "tech-lead"
+        require(read_frontmatter("# no frontmatter\n") == {}, "no delimiter gives no fields")
+        require(read_frontmatter(good)["name"] == "tech-lead", "the name must be read")
 
         path.write_text(good.replace("## Beliefs\n", ""), encoding="utf-8")
-        assert any("## Beliefs" in f for f in check_persona(path, {}))
+        require(
+            any("## Beliefs" in f for f in check_persona(path, {})),
+            "a missing section must fail",
+        )
 
         path.write_text(good.replace("tech-lead", "other-name", 1), encoding="utf-8")
-        assert any("does not match" in f for f in check_persona(path, {}))
+        require(
+            any("does not match" in f for f in check_persona(path, {})),
+            "a name that does not match the filename must fail",
+        )
 
         path.write_text(good, encoding="utf-8")
         taken = {"tech-lead": Path("elsewhere.md")}
-        assert any("already used" in f for f in check_persona(path, taken))
+        require(
+            any("already used" in f for f in check_persona(path, taken)),
+            "a duplicate name must fail",
+        )
+
+        # An unquoted description with a colon and a space. Vale stops on this
+        # with exit code 2, and the old line reader could not see it.
+        path.write_text(
+            good.replace("A persona.", "A persona. It does this: and that."),
+            encoding="utf-8",
+        )
+        require(
+            any("not valid YAML" in f for f in check_persona(path, {})),
+            "invalid YAML frontmatter must fail",
+        )
 
     print("self-test passed")
     return 0
