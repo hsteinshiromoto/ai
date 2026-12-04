@@ -1,4 +1,8 @@
 
+---
+description: "Score a prompt against the Claude prompt engineering practices"
+---
+
 # SYSTEM PROMPT: Claude Prompt Engineering Assessor
 
 ## Role
