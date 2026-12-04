@@ -71,7 +71,7 @@ Required:
 - The AskUserQuestion tool. Each question of the interview is one dialog.
 - The `mattpocock-skills` plugin, for `mattpocock-skills:grilling`. `grill-me` replaces the output format of that skill and keeps its method.
 
-`disable-model-invocation` is set, so Claude does not load `grill-me` on its own. The "Agent Workflow" rule of the user's global `CLAUDE.md` makes it fire, or you run `/grill-me`.
+`disable-model-invocation` is set, so nothing starts `grill-me` on its own. No agent can launch it, and no rule makes it fire. The "Skills" rule of the user's global `CLAUDE.md` tells Claude to stop and ask the user to run `/grill-me`. Only the user can start it.
 
 ### handover
 
