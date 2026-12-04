@@ -53,14 +53,14 @@ A new skill folder needs a new line in `modules/features/home/claude.nix` of `~/
 
 ## Update workflow
 
-When the user asks for a change, do all of these steps in the same turn. Do not wait for a second request to commit or push.
+When the user asks for a change, do steps 1 to 5 in the same turn.
 
 1. Pull the newest `main` from `origin` before you change a file.
 2. Change the files. Update `README.md`, `skills/README.md`, `CHANGELOG.md` and `journal/` in the same commit.
-3. Run the checks: `python3 scripts/validate_agents.py` and `vale .`.
-4. Commit the change. Use the format in "Commits".
-5. Push the commit to `main` on `origin`.
-6. Make sure that the push succeeded. Tell the user the commit hash.
+3. Run the checks with `just test`. It runs the persona checker, Vale and the floorplan tests, and CI runs the same three.
+4. Show the user `git diff --stat` and wait for an answer. Then commit the change. Use the format in "Commits".
+5. Print the `git push` command for the user to run with the `!` prefix. `command-guard.sh` denies `git push` and that denial is not approvable, so do not try to push and do not work around the denial.
+6. After the user reports that the push succeeded, tell the user the commit hash.
 
 ## Writing style
 

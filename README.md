@@ -140,19 +140,21 @@ Some agents need an MCP server. The `sentry-triage` agent reads Sentry and write
 2. Give the agent a unique `name`. Claude Code loads agents by `name`, not by folder.
 3. Write a `description` that names the tasks for the agent.
 4. Copy the shared sections from another agent in the same team.
-5. Run `python3 scripts/validate_agents.py`.
+5. Run `just personas`.
 
 ## Checks
 
-`.github/workflows/validate.yml` runs on every push and pull request.
+`.github/workflows/validate.yml` runs on every push and pull request. It runs three jobs: the persona checker, Vale and the floorplan tests. `just test` runs the same three on your machine, so local and CI cannot drift.
 
-`scripts/validate_agents.py` fails the build on malformed frontmatter, a missing or duplicate `name`, a `name` that does not match the filename, a missing `description`, or a missing section. Every persona carries these seven sections:
+`scripts/validate_agents.py` fails the build on frontmatter that is not valid YAML, a missing or duplicate `name`, a `name` that does not match the filename, a missing `description`, or a missing section. It parses the frontmatter with PyYAML, so run it as `uv run --with pyyaml python3 scripts/validate_agents.py`. An unquoted value that holds a colon and a space is the case that a line reader misses and Vale stops on with exit code 2. Every persona carries these seven sections:
 
 `Persona`, `Beliefs`, `How you work`, `Shared workspace`, `When information is missing`, `Reply format`, `Writing style`.
 
 Four personas carry one more, because `/workflow` reads it and branches on it: `software-architect`, `code-reviewer` and `qa-engineer` carry `Verdict`, and `product-manager` carries `Triage`.
 
 Vale checks the prose against the three rules in `styles/STE/`, across every Markdown file in the repository, `skills/` included. Only the filler rule fails the build. Sentence length and passive voice report as warnings.
+
+`skills/drawio-floorplan/scripts/test_floorplan.py` covers the five floorplan scripts. It is the only executable Python the repository ships, so it is the only skill with a test.
 
 A document that teaches a word list must quote the words it bans. `skills/ste_writing` and `skills/humanize` do, and they wrap those lines in `<!-- vale STE.Slop = NO -->` and `<!-- vale STE.Slop = YES -->`.
 

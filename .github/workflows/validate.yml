@@ -14,10 +14,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
       - name: Check the checker
-        run: python3 scripts/validate_agents.py --self-test
+        run: uv run --with pyyaml python3 scripts/validate_agents.py --self-test
       - name: Check every persona
-        run: python3 scripts/validate_agents.py
+        run: uv run --with pyyaml python3 scripts/validate_agents.py
 
   prose:
     name: prose
@@ -28,3 +29,11 @@ jobs:
         with:
           fail_on_error: true
           filter_mode: nofilter
+  floorplan:
+    name: floorplan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Run the drawio-floorplan tests
+        run: uv run --with pytest pytest skills/drawio-floorplan/scripts/test_floorplan.py
