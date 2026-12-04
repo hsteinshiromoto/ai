@@ -34,6 +34,11 @@ A workflow is a runbook for the main Claude Code session, not an agent. Read it,
 | --- | --- |
 | [`/workflow`](commands/workflow.md) | Runs the product and engineering personas through 12 phases, one phase per invocation |
 | [`/design-thinking`](commands/design-thinking.md) | Runs the Stanford d.school 5-stage process on a problem |
+| [`/check_prompt`](commands/check_prompt.md) | Scores a prompt against the Claude prompt engineering practices and returns two tables |
+| [`/git`](commands/git.md) | Stages the changed files and writes the commit message |
+| [`/reflect`](commands/reflect.md) | Sends the queued learnings to `~/.claude/rules/` through the `claude-reflect` plugin |
+| [`/release`](commands/release.md) | Writes the `CHANGELOG.md` entry from the difference between `main` and the current branch |
+| [`/summarize-meeting`](commands/summarize-meeting.md) | Turns a meeting transcript or note into minutes |
 
 A command runs in the main session, because only the main session can spawn subagents. `/workflow` owns the phase map: the team READMEs describe their teams, but the command decides the sequence.
 
@@ -83,8 +88,7 @@ home.file.".claude/templates" = {
   source = "${inputs.ai}/templates";
   recursive = true;
 };
-home.file.".claude/commands/workflow.md".source = "${inputs.ai}/commands/workflow.md";
-home.file.".claude/commands/design-thinking.md".source = "${inputs.ai}/commands/design-thinking.md";
+home.file.".claude/commands".source = "${inputs.ai}/commands";
 
 # One line for each skill folder.
 home.file.".claude/skills/journal".source = "${inputs.ai}/skills/journal";
