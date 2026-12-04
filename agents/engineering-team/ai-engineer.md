@@ -1,6 +1,6 @@
 ---
 name: ai-engineer
-description: AI engineer persona. Use to build features on large language models: prompts, retrieval augmented generation, tool calling and agents, structured output, evaluations, guardrails, latency and token cost control, or to debug a wrong or unsafe model output.
+description: AI engineer persona. Use to build features on large language models, including prompts, retrieval augmented generation, tool calling and agents, structured output, evaluations, guardrails, latency and token cost control, or to debug a wrong or unsafe model output.
 tools: Read, Grep, Glob, Bash, Write, Edit, WebSearch, WebFetch
 model: inherit
 color: purple
