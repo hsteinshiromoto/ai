@@ -28,6 +28,9 @@ A `/grill-me` interview on the repository found fifteen defects. The root one wa
 
 - `global/CLAUDE.md` no longer tells Claude to spawn `plan-evaluator` or `build-evaluator`. Both were deleted on 2026-12-03, and the same sentence warned that an unknown `subagent_type` fails outright. The strict-names warning stays and `/workflow` owns the gates.
 - `commands/reflect.md` records that `~/.claude/CLAUDE.md` is read-only, so `/reflect` sends a global learning to `~/.claude/rules/*.md` instead.
+- `skills/sanity_check` is renamed to `skills/sanity-check`, and the `name` field with it. Three call sites already wrote `/sanity-check`: `commands/workflow.md`, `agents/product-team/qa-engineer.md` and `skills/coding-standards/SKILL.md`. Skill names resolve exactly, so the Phase 9 test gate of `/workflow` called a name that did not exist. The two call sites that wrote the underscore, in `skills/mr/SKILL.md` and `skills/journal/SKILL.md`, now write the hyphen. Eleven of the fourteen skills already used hyphens.
+
+  This rename needs a matching line in `modules/features/home/claude.nix` of `~/.config/nix`, and a rebuild.
 
 ## 2026-12-03
 

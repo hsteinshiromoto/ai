@@ -9,7 +9,7 @@ These skills lived in `hsteinshiromoto/skills` until 2026-12-03. That repository
 | Skill | Use it for | Main dependencies |
 |---|---|---|
 | [`code_reviewer`](code_reviewer/SKILL.md) | Review the quality of code after you write it or change it. | None |
-| [`coding-standards`](coding-standards/SKILL.md) | The user's conventions: Unix philosophy, implementation style, Python rules, git branch names and a new `.gitignore`. | `sanity_check` skill, `uv`, `ruff` |
+| [`coding-standards`](coding-standards/SKILL.md) | The user's conventions: Unix philosophy, implementation style, Python rules, git branch names and a new `.gitignore`. | `sanity-check` skill, `uv`, `ruff` |
 | [`drawio-floorplan`](drawio-floorplan/SKILL.md) | Draw an architectural floor plan to scale in draw.io, check it against a brief, edit it with locks, or export it to PDF, DXF or GLB. | Python 3, draw.io |
 | [`grill-me`](grill-me/SKILL.md) | A relentless interview that sharpens a plan or a design. Each question is an AskUserQuestion dialog. | `mattpocock-skills:grilling`, AskUserQuestion tool |
 | [`handover`](handover/SKILL.md) | Write the state of a session into `.claude/handovers/`, so that the next session can continue without the transcript. | `jq`, `handover.sh` and `filter.jq` in this folder |
@@ -20,7 +20,7 @@ These skills lived in `hsteinshiromoto/skills` until 2026-12-03. That repository
 | [`llm_council`](llm_council/SKILL.md) | Five advisors debate a decision and the chairman gives a recommendation. | Agent tool, `grill-me` method |
 | [`mr`](mr/SKILL.md) | Create, update, review, comment on, search and view pull requests and merge requests. | `gh` CLI, `glab` CLI, Atlassian MCP |
 | [`purchase-research`](purchase-research/SKILL.md) | Decide which product to buy: requirements interview, evidence-based research, shortlist, buy links, timing and a YouTube watch list. | AskUserQuestion tool, web search, web fetch |
-| [`sanity_check`](sanity_check/SKILL.md) | Run the tests of the current repository. | `Makefile` or `Justfile` in the repository |
+| [`sanity-check`](sanity-check/SKILL.md) | Run the tests of the current repository. | `Makefile` or `Justfile` in the repository |
 | [`ste_writing`](ste_writing/SKILL.md) | Rewrite prose into ASD-STE100 Simplified Technical English. | None |
 
 ## Dependencies
@@ -47,7 +47,7 @@ No external tool. The skill reads the code that changed.
 
 Required:
 
-- The `sanity_check` skill. The implementation rules end with a test run.
+- The `sanity-check` skill. The implementation rules end with a test run.
 - `uv`, for Python projects. Every Python command starts with `uv run`.
 - `ruff`. A PostToolUse hook runs it on each write of a `.py` file.
 
@@ -144,7 +144,7 @@ Optional:
 - Sub-agents (the Agent tool): fact look-ups during Phase 0 that run in parallel with the interview.
 - Memory: at the end, the skill offers to save the shortlist and criteria under `/areas/`.
 
-### sanity_check
+### sanity-check
 
 Required:
 

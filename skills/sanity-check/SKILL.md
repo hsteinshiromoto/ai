@@ -1,5 +1,5 @@
 ---
-name: "sanity_check"
+name: "sanity-check"
 description: "Run the tests of this repository"
 argument-hint: "changed|all|dependencies [args]"
 disable-model-invocation: false

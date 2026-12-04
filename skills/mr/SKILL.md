@@ -157,7 +157,7 @@ Outstanding in the phases this branch touches:
 
 ## Testing
 
-<result of /sanity_check, verbatim, or "not run: reason">
+<result of /sanity-check, verbatim, or "not run: reason">
 
 ## Database Changes
 
@@ -205,7 +205,7 @@ When the overall verdict is `Yes`, say so in the Summary line too. A reviewer mu
 The user's CLAUDE.md forbids running tests before you confirm the host OS suits the project's test environment. For example, NixOS tests cannot run from a macOS host.
 
 1. Check that the host suits the project's tests.
-2. It does: run `/sanity_check` and paste what it returns.
+2. It does: run `/sanity-check` and paste what it returns.
 3. It does not, or the run fails: write `not run: <reason>`.
 
 Never write that tests pass unless you saw them pass.
