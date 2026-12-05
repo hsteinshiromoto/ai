@@ -18,8 +18,8 @@ Before step 1, check that the session has the MCP for Blender tools. In Claude C
 If the tools are not present, stop. Give the user these setup steps:
 
 1. Install Blender. The add-on needs a supported Blender version. Read the server README for the version.
-2. Install the add-on: `uvx mcp-for-blender install-addon`. In Blender, open Edit > Preferences > Add-ons and enable "Interface: MCP for Blender".
-3. Add the server to Claude Code: `claude mcp add blender --env DISABLE_TELEMETRY=true -- uvx mcp-for-blender`. `DISABLE_TELEMETRY=true` turns off the anonymous usage record. Content collection is off unless the user turns it on.
+2. Add the server to Claude Code. With Nix and Home Manager, import `homeManagerModules.blender-mcp` from the `hsteinshiromoto/ai` flake, set `programs.claude-agents.blender-mcp.enable = true` and rebuild. Without Nix, run `claude mcp add blender --env DISABLE_TELEMETRY=true -- uvx mcp-for-blender`. `DISABLE_TELEMETRY=true` turns off the anonymous usage record. Content collection is off unless the user turns it on.
+3. Install the add-on: `blender-mcp install-addon` with Nix, or `uvx mcp-for-blender install-addon` without Nix. In Blender, open Edit > Preferences > Add-ons and enable "Interface: MCP for Blender".
 4. In Blender, start the MCP server from the add-on panel.
 5. Run only one copy of the server. Do not connect Claude Desktop and Claude Code to it at the same time.
 

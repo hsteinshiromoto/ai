@@ -15,6 +15,8 @@ This is a public repository. Anyone can read it. It holds six kinds of thing, an
 | `templates/` | Documents that the personas fill in | `~/.claude/templates/` |
 | `workflows/` | Runbooks for the main session | Not installed. Read in place. |
 
+The repository is also a flake. `flake.nix`, `blender-mcp.nix` and `home-manager.nix` in the root folder give the MCP servers that the skills need, as packages and as a Home Manager module. When a skill starts to need a new MCP server, add a package file and a module option in the root folder.
+
 `README.md` lists all of them. `scripts/validate_agents.py` checks the personas. Vale checks the prose. Both run in `.github/workflows/validate.yml` on every push.
 
 ## Object format
@@ -24,6 +26,7 @@ This repository uses the **sha256** object format, so each commit hash is 64 cha
 Two consequences, and both are measured:
 
 - A `github:` flake input cannot read it. Every Nix git fetcher records a rev and expects a 40-character sha1, so `github:hsteinshiromoto/ai` fails with `hash '...' has wrong length for hash algorithm 'sha1'`, and an input that cannot be fetched blocks the whole flake. Use a `type = "tarball"` input. It locks by narHash and records no rev.
+- Nix opens a local clone with libgit2, and libgit2 does not read sha256. In a clone, `nix develop .` fails with `unknown object format 'sha256'`. Use `path:.`.
 - Git cannot fetch between object formats. You cannot merge a sha1 repository into this one, and you cannot merge this one into a sha1 repository. Copy the files and keep the old history in the old repository.
 
 ## Skills

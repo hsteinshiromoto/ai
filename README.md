@@ -75,7 +75,7 @@ This repository uses the sha256 object format, so each commit hash is 64 charact
 inputs.ai = {
   url = "https://github.com/hsteinshiromoto/ai/archive/refs/heads/main.tar.gz";
   type = "tarball";
-  flake = false;
+  inputs.nixpkgs.follows = "nixpkgs";
 };
 
 # home.nix
@@ -101,6 +101,32 @@ home.file.".claude/CLAUDE.md".source = "${inputs.ai}/global/CLAUDE.md";
 # One line for each skill folder.
 home.file.".claude/skills/journal".source = "${inputs.ai}/skills/journal";
 ```
+
+### MCP servers
+
+The repository is a flake. It gives the MCP servers that the skills need, and a Home Manager module that registers them with Claude Code. The input above must not set `flake = false`. `"${inputs.ai}/agents"` still works with a flake input.
+
+| Output | Gives |
+| --- | --- |
+| `packages.<system>.blender-mcp` | The MCP for Blender server, pinned to `mcp-for-blender` 2.5.0. Telemetry is off by default. |
+| `homeManagerModules.blender-mcp` | `programs.claude-agents.blender-mcp`, which writes the server into `programs.claude-code.mcpServers`. |
+| `devShells.<system>.default` | `just`, `uv` and `vale`, for `just test`. |
+
+```nix
+# home.nix
+imports = [ inputs.ai.homeManagerModules.blender-mcp ];
+
+programs.claude-code.enable = true;
+programs.claude-agents.blender-mcp.enable = true;
+```
+
+The module needs `programs.claude-code.enable = true`. If it is false, the module gives a warning and Claude Code does not get the server.
+
+After the rebuild, run `blender-mcp install-addon` once. Then enable "Interface: MCP for Blender" in Blender, in Edit > Preferences > Add-ons. Nix does not install the add-on, because the add-on folder changes with each Blender version.
+
+The package runs the pinned release through `uvx`, with the Python from Nix. The first start downloads the release from PyPI. A pure Nix build is not possible yet, because `mcp-for-blender` needs `mcp` 1.x, and nixpkgs ships `mcp` 2.x.
+
+In a clone of this repository, use `path:.`, for example `nix develop path:.`. A plain `.` fails with `unknown object format 'sha256'`, because Nix opens the clone with libgit2.
 
 The strategy team is not in that list. Three consultant personas in every session give Claude three more descriptions to route against, for work you do a few times a year. Copy them into a project when you need them.
 

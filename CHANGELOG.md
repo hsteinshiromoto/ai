@@ -2,6 +2,29 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Releases carry a date, not a version number: a Nix flake input pins a commit, so a version number would name nothing.
 
+## 2026-12-06 (flake)
+
+The repository is now a flake. It gives the MCP for Blender server that `blender-scene` and the `3d-engineer` need.
+
+### Added
+
+- `flake.nix`: `packages.<system>.blender-mcp`, `homeManagerModules.blender-mcp`, a dev shell with `just`, `uv` and `vale`, and a formatter. Systems: `aarch64-darwin`, `aarch64-linux`, `x86_64-linux`. Nixpkgs 26.11 dropped `x86_64-darwin`.
+- `blender-mcp.nix`: runs `mcp-for-blender` 2.5.0 through `uvx` with the Python from Nix. Telemetry is off unless `DISABLE_TELEMETRY=false`. A pure build waits for upstream to move to `mcp` 2.
+- `home-manager.nix`: `programs.claude-agents.blender-mcp` with `enable`, `package`, `telemetry` and `extraArgs`. It writes `programs.claude-code.mcpServers.blender`, and it warns when `programs.claude-code.enable` is false.
+
+### Changed
+
+- `README.md`: the Nix input drops `flake = false` and follows `nixpkgs`. A new "MCP servers" section.
+- `skills/blender-scene` and `skills/README.md`: the Nix setup path for the server and the add-on.
+- `CLAUDE.md`: use `path:.` in a clone, because libgit2 does not read sha256.
+
+### Checks
+
+- `nix flake show path:.` evaluates all outputs on the three systems.
+- A Home Manager test configuration with the module gives `{"blender":{"type":"stdio","command":".../bin/blender-mcp","args":[],"env":{"DISABLE_TELEMETRY":"true"}}}`, and its generation derivation evaluates. With `programs.claude-code.enable = false` it gives the warning.
+- The pinned server starts through `uvx`, answers the MCP `initialize` request, and lists 12 tools.
+- Not built: the cloud session cannot reach `cache.nixos.org`. No `flake.lock` is committed, because the session cannot fetch `github:NixOS/nixpkgs`. A consumer that sets `follows` does not need one.
+
 ## 2026-12-06
 
 Home decoration and 3D design. A new home team, two new skills and a new command plan a room or a whole home, and the new `3d-engineer` builds the room in Blender through the MCP for Blender server.

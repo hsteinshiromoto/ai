@@ -47,8 +47,8 @@ Required:
 
 - Claude Code on the user's computer. The skill does not work in a claude.ai chat.
 - Blender, with the "MCP for Blender" add-on: `uvx mcp-for-blender install-addon`, then enable it in Edit > Preferences > Add-ons.
-- The MCP server: `claude mcp add blender --env DISABLE_TELEMETRY=true -- uvx mcp-for-blender`. Run one copy only.
-- `uvx`, from `uv`.
+- The MCP server. With Nix, enable `programs.claude-agents.blender-mcp` from the flake of this repository (see "MCP servers" in `README.md`). Without Nix: `claude mcp add blender --env DISABLE_TELEMETRY=true -- uvx mcp-for-blender`. Run one copy only.
+- `uvx`, from `uv`. The flake package brings its own `uv`.
 
 Optional:
 
