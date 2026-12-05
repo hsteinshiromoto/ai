@@ -1,23 +1,23 @@
 ---
 name: "home-diy-job"
-description: "Plan a small home installation or repair in NSW (TV mount, door closer, tap, shelf, handle): equipment, fasteners, parts, licensed-work check, safety, steps, time, cost, suppliers."
+description: "Plan a small home installation, repair or paint job in NSW (TV mount, door closer, tap, shelf, curtain track, heavy mirror, paint a room): equipment, fasteners, parts, paint quantity, licensed-work check, safety, steps, time, cost, suppliers."
 ---
 
 # Home DIY job (NSW, Australia)
 
 Use this skill when the user asks how to do a small home installation or repair, or what to buy for one.
-Examples: mount a TV on a wall, adjust or replace a door closer, replace a kitchen tap, hang shelves, replace a door handle.
+Examples: mount a TV on a wall, adjust or replace a door closer, replace a kitchen tap, hang shelves, replace a door handle, paint a room, install a curtain track, hang a heavy mirror.
 
 Write in ASD-STE100 Simplified Technical English. Use active voice and short sentences. Use one instruction for each sentence. Keep all safety conditions.
 
 ## Scope
 
-- In scope: small installations and repairs in a home.
+- In scope: small installations and repairs in a home. Painting of walls, ceilings and trim. Decor fixings (curtain tracks and rods, picture rails, heavy mirrors and art, floating shelves, furniture anchors).
 - Out of scope: builds from raw material (garden beds, furniture, decks). For these, tell the user that this skill does not cover the job. Then help in the usual way.
 
 ## Workflow
 
-1. Identify the job and the job type (wall fixing, door hardware, plumbing fixture, other).
+1. Identify the job and the job type (wall fixing, decor fixing, painting, door hardware, plumbing fixture, other).
 2. Read the inventory of the user's tools (see "My tools").
 3. Do the intake as a grill-me interview (see "Intake"). Do not give the lists before the user confirms the job details.
 4. Do the licensed-work check (see "NSW licensed work").
@@ -56,6 +56,8 @@ Use these job-type questions as the start of the design tree:
 - Wall fixing (TV, shelf, mirror, cabinet): wall type (timber-stud plasterboard, steel-stud plasterboard, solid brick, double brick, hollow brick, concrete, AAC panel such as Hebel). Load in kg. For a TV: model number, screen size, weight, VESA pattern in mm, mount type (fixed, tilt, full motion), wanted height. Location of power points and cables.
 - Door hardware: door type (solid core, hollow core, metal, glass, screen door). Door width and height in mm. Closer type (overhead hydraulic closer, pneumatic screen-door closer, spring hinge, floor spring). Brand and model from the label. The fault (door slams, does not close, closes too slowly, oil leak, broken arm).
 - Plumbing fixture: fixture type and model. Sink or basin type. Tap holes. Isolation valves under the sink (yes or no).
+- Decor fixing: item and weight in kg. For a curtain track or rod: ceiling fix or wall fix, window width in mm, curtain fabric and weight, single or double track. For a mirror or art: weight, size, hanging method (D-rings, wire, French cleat). Wall type, as for a wall fixing.
+- Painting: surfaces (walls, ceiling, trim, doors). Substrate (plasterboard, rendered masonry, timber, previously painted). Condition (cracks, holes, peeling, mould, stains). Current paint type: water-based or oil-based. (Test: rub a small area with methylated spirits on a cloth. Water-based paint softens and comes off. Oil-based paint does not.) Wall lengths, ceiling height and the size of each door and window, in mm. Current colour and new colour (a large change from dark to light needs an extra coat or a tinted primer). Room type (wet area, kitchen, bedroom). Brand and colour code, if the user has chosen one.
 
 ## NSW licensed work
 
@@ -107,6 +109,7 @@ Use this order:
 - Calculate quantities and lengths with a calculation tool when one is available. Show the calculation.
 - Do not exceed the manufacturer's load rating of the bracket or the fixing. Use the lower of the two ratings.
 - Do not trust the fixings that come with a TV bracket. Choose fixings for the actual wall type.
+- Paint quantity: litres for each coat = paintable area in m2 ÷ the spread rate on the product data sheet in m2/L. Paintable area = wall area minus doors and windows. Use the number of coats on the data sheet (usually 2). Add the primer or sealer as a separate line. Round each product up to the tin sizes that the retailer sells. Show the calculation.
 
 ## Safety
 
@@ -114,6 +117,9 @@ Use this order:
 - Before the user drills a wall, tell the user to find cables and pipes with a detector. Tell the user not to drill directly above, below or beside a power point or switch.
 - Isolate water at the isolation valve or the main before any permitted tap work.
 - Use a ladder that is rated for the load. Keep three points of contact.
+- Lead paint: a home built before 1970 can have lead paint. Before the user sands, scrapes or strips old paint, tell the user to test it with a lead test kit or a laboratory test. Do not dry-sand or heat-strip lead paint. Give the NSW EPA lead safety page. Find the current link with web search.
+- Painting: open windows and keep the room ventilated until the paint is dry. Use a P2 mask when sanding. Put rags with oil-based paint or solvent flat to dry outdoors before disposal, because they can self-heat.
+- Furniture anchors: anchor tall or heavy furniture to the wall in a home with children.
 
 ## Fixings reference (Australia)
 
@@ -128,6 +134,20 @@ Doors:
 
 - A hollow-core door has solid timber only at the edges and at the lock block. Fix a closer or heavy hardware into solid timber, or use through-bolts.
 - Overhead hydraulic closers are sealed units. If the closer leaks oil, replace the closer. Adjust speed and latch with the valves. Choose the closer size (EN size) for the door width and weight.
+
+Decor fixings:
+
+- Curtain track or rod: fix into a stud, a ceiling joist or the window reveal timber. A heavy blockout curtain needs a bracket at each end and at most 1000 mm between brackets, unless the maker gives a different spacing.
+- Heavy mirror or art: two fixing points, each rated for the full weight. A French cleat spreads the load on plasterboard.
+
+Paint (Australian practice):
+
+- Ceilings: flat or matt ceiling paint.
+- Walls in living areas and bedrooms: low sheen. Matt hides marks but is harder to clean.
+- Wet areas and kitchens: a paint that the maker rates for wet areas, with a mould inhibitor. Treat mould before painting.
+- Trim and doors: semi-gloss or gloss enamel. A water-based enamel over an oil-based enamel needs an oil-to-water primer.
+- New plasterboard: sealer-undercoat first.
+- Spread rates are often 12 m2/L to 16 m2/L. Use the data sheet of the actual product.
 
 Fasteners:
 
