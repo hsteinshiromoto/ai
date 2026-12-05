@@ -28,12 +28,16 @@ REQUIRED_SECTIONS: tuple[str, ...] = (
     "## Writing style",
 )
 
-# /workflow branches on these agents' output, so the section is a contract.
+# /workflow and /home-design branch on these agents' output, so the section is
+# a contract.
 GATE_SECTIONS: dict[str, str] = {
     "software-architect": "## Verdict",
     "code-reviewer": "## Verdict",
     "qa-engineer": "## Verdict",
     "product-manager": "## Triage",
+    "interior-designer": "## Verdict",
+    "handyperson": "## Verdict",
+    "home-compliance-advisor": "## Verdict",
 }
 
 
@@ -112,7 +116,7 @@ def check_persona(path: Path, seen: dict[str, Path]) -> list[str]:
 
     gate = GATE_SECTIONS.get(name)
     if gate and gate not in text:
-        failures.append(f"missing section '{gate}', which /workflow branches on")
+        failures.append(f"missing section '{gate}', which a command branches on")
 
     return failures
 
