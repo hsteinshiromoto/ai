@@ -90,6 +90,7 @@ The engineering team shares files in `docs/engineering/<change-slug>/` in the cu
 | `data-notes.md` | data-engineer |
 | `ai-notes.md`, `evals.md` | ai-engineer |
 | `ml-notes.md`, `model-card.md` | ml-engineer |
+| `scene-notes.md`, `print-notes.md` | 3d-engineer |
 | `ops-plan.md` | devops-engineer |
 | `threat-model.md` | security-engineer |
 | `review.md` | code-reviewer |

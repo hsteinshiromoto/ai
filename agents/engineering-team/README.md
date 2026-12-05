@@ -1,6 +1,6 @@
 # Engineering team
 
-Twelve Claude Code subagents that work as a software engineering team. Each agent is a persona with a role, beliefs, a process, a deliverable and boundaries.
+Thirteen Claude Code subagents that work as a software engineering team. Each agent is a persona with a role, beliefs, a process, a deliverable and boundaries.
 
 Claude Code does not load this README as an agent, because it has no `name` field.
 
@@ -16,6 +16,7 @@ Claude Code does not load this README as an agent, because it has no `name` fiel
 | `data-engineer` | Pipelines, schemas, quality, backfills | `data-notes.md` |
 | `ai-engineer` | Language model features, retrieval, evaluations | `ai-notes.md`, `evals.md` |
 | `ml-engineer` | Predictive models, features, serving, drift | `ml-notes.md`, `model-card.md` |
+| `3d-engineer` | Blender scenes from scripts, renders, GLB, 3D printing | `scene-notes.md`, `print-notes.md` |
 | `devops-engineer` | CI/CD, infrastructure, observability, release | `ops-plan.md` |
 | `security-engineer` | Threat model, controls, security tests | `threat-model.md` |
 | `code-reviewer` | Correctness, security and test review | `review.md` |
@@ -46,6 +47,14 @@ flowchart LR
 A subagent cannot call another subagent. The main Claude Code session runs the workflow. Tell it which agents to call, in sequence or in parallel.
 
 Skip the agents that the change does not need. A backend-only change needs the software-architect, the backend-engineer and the code-reviewer.
+
+## 3D and printing work
+
+The `3d-engineer` runs outside the six phases above. It drives a live Blender through the MCP for Blender server and loads the `blender-scene` skill. It has no `tools` field, so it inherits the MCP tools of the session.
+
+- For a room, the `/home-design` command calls it, and it works in `docs/home/<project-slug>/` with the home team. See `agents/home-team/README.md`.
+- For 3D printing, call it on its own. It writes `print-notes.md` and the STL or 3MF file. In a print project with its own scripts, it uses those scripts.
+- The `code-reviewer` reviews its Blender scripts before they run.
 
 ## Sentry bug workflow
 

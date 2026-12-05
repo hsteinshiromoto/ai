@@ -100,6 +100,8 @@ End each phase with the artefacts it produced, the open questions and the verdic
 
 `product-manager`, `ux-researcher`, `product-designer`, `tech-lead`, `product-analyst`, `qa-engineer`, `product-marketing-manager`, `solutions-architect`, `software-architect`, `delivery-lead`, `backend-engineer`, `frontend-engineer`, `data-engineer`, `ai-engineer`, `ml-engineer`, `devops-engineer`, `security-engineer`, `code-reviewer`, `general-purpose`, `Explore`.
 
+`3d-engineer` is installed but has no phase. `/home-design` calls it for rooms, and the user calls it for 3D printing.
+
 `sentry-triage` is installed but has no phase. It turns a production Sentry issue into a Jira bug, which starts from an alert and not from a feature request. Use `workflows/sentry-to-jira.md` for that path.
 
 The strategy personas are not installed globally. Copy them into a project to use them.
