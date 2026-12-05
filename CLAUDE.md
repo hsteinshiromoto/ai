@@ -50,6 +50,8 @@ A new skill folder needs a new line in `modules/features/home/claude.nix` of `~/
 - When a skill starts or stops using another skill or a tool, update the "Dependencies" section of `skills/README.md` in the same commit.
 - When a skill loads another skill, keep fallback rules in the skill that loads it. The name of a skill can be different in claude.ai and in Claude Code. Example: `home-diy-job` loads `anthropic-skills:grill-me` and has its own intake rules for when `grill-me` is not available.
 - `grill-me` holds the output format only. It loads `mattpocock-skills:grilling` for the method. Do not copy the method into `grill-me`.
+- `home-decor` loads `drawio-floorplan`, and it offers `blender-scene`, `home-diy-job` and `purchase-research`. It keeps a fallback rule for each of them.
+- `blender-scene` works only in Claude Code with the MCP for Blender server. Do not upload it to claude.ai.
 - `purchase-research` Phase 0 has its own copy of the grill-me interview method. When the user changes the method in one skill, ask the user if the same change applies to the other skill.
 
 ## Update workflow

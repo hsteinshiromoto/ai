@@ -10,10 +10,12 @@ These skills lived in `hsteinshiromoto/skills` until 2026-12-03. That repository
 |---|---|---|
 | [`code_reviewer`](code_reviewer/SKILL.md) | Review the quality of code after you write it or change it. | None |
 | [`coding-standards`](coding-standards/SKILL.md) | The user's conventions: Unix philosophy, implementation style, Python rules, git branch names and a new `.gitignore`. | `sanity-check` skill, `uv`, `ruff` |
+| [`blender-scene`](blender-scene/SKILL.md) | Build a 3D scene in a live Blender from scripts: room from a floor plan, furniture, materials, light, renders, GLB, or a part for 3D printing. Claude Code only. | MCP for Blender server and add-on, `uvx` |
 | [`drawio-floorplan`](drawio-floorplan/SKILL.md) | Draw an architectural floor plan to scale in draw.io, check it against a brief, edit it with locks, or export it to PDF, DXF or GLB. | Python 3, draw.io |
 | [`grill-me`](grill-me/SKILL.md) | A relentless interview that sharpens a plan or a design. Each question is an AskUserQuestion dialog. | `mattpocock-skills:grilling`, AskUserQuestion tool |
 | [`handover`](handover/SKILL.md) | Write the state of a session into `.claude/handovers/`, so that the next session can continue without the transcript. | `jq`, `handover.sh` and `filter.jq` in this folder |
-| [`home-diy-job`](home-diy-job/SKILL.md) | Plan a small home installation or repair in NSW: equipment, fasteners, parts, licensed-work check, safety, steps, time, cost and suppliers. | `grill-me` skill, web search, private `inventory` repository |
+| [`home-decor`](home-decor/SKILL.md) | Design one room or a whole home in Australia: style, palette, lighting, layout, optional 3D model, shopping list, DIY jobs and, for a whole home, the room order and trades. | `grill-me` skill, `drawio-floorplan`, web search; optional `blender-scene`, `home-diy-job`, `purchase-research` |
+| [`home-diy-job`](home-diy-job/SKILL.md) | Plan a small home installation, repair or paint job in NSW: equipment, fasteners, parts, paint quantity, licensed-work check, safety, steps, time, cost and suppliers. | `grill-me` skill, web search, private `inventory` repository |
 | [`humanize`](humanize/SKILL.md) | Remove the signs of AI writing from prose. | Python 3 |
 | [`jira`](jira/SKILL.md) | Create, update, transition, comment on, search and view Jira tickets. | Jira MCP server |
 | [`journal`](journal/SKILL.md) | Write a summary of the session into `journal/`. | None |
@@ -27,7 +29,7 @@ These skills lived in `hsteinshiromoto/skills` until 2026-12-03. That repository
 
 ### The grill-me skill
 
-`home-diy-job` loads the `grill-me` skill for its intake interview. `grill-me` is in this repository.
+`home-diy-job` and `home-decor` load the `grill-me` skill for their intake interviews. Each has its own fallback rules. `grill-me` is in this repository.
 
 - `grill-me` asks each question in an AskUserQuestion dialog with three options and a free-text answer.
 - `grill-me` holds the output format only. It loads `mattpocock-skills:grilling` for the method: a design tree, worked in rounds. Install the mattpocock skills plugin, or `grill-me` has the format and no method.
@@ -38,6 +40,25 @@ These skills lived in `hsteinshiromoto/skills` until 2026-12-03. That repository
 `purchase-research` does not load `grill-me`. Its Phase 0 has its own copy of the same interview method. When you change the method in one skill, check the other skill.
 
 `llm_council` uses the method of `grill-me`, not its format. The council members grill each other. They do not grill the user.
+
+### blender-scene
+
+Required:
+
+- Claude Code on the user's computer. The skill does not work in a claude.ai chat.
+- Blender, with the "MCP for Blender" add-on: `uvx mcp-for-blender install-addon`, then enable it in Edit > Preferences > Add-ons.
+- The MCP server: `claude mcp add blender --env DISABLE_TELEMETRY=true -- uvx mcp-for-blender`. Run one copy only.
+- `uvx`, from `uv`.
+
+Optional:
+
+- Poly Haven, switched on in the add-on panel. No key. The skill uses it first.
+- Sketchfab and Poly Pizza, each with an API key in the add-on preferences. Used only when the user allows them for the project and Poly Haven has no match. The skill records the licence of each model.
+- The paid generators (Meshy, Tripo, Hyper3D Rodin, Hunyuan3D), through the Premium plan or the user's own key. Used only after the user says yes to each item.
+- Keep every key in the add-on preferences or in a secret store, not in this repository.
+- `drawio-floorplan`, for the GLB of the room shell.
+
+The tool names in the skill come from the server version of 2026-12-06. The skill tells Claude to read the tool list, because the server changes its tools between versions.
 
 ### code_reviewer
 
@@ -94,6 +115,23 @@ Optional:
 
 - Image input: photos of labels, walls, brackets and the underside of a sink.
 - Code execution: calculations of quantities and lengths.
+
+### home-decor
+
+Required:
+
+- The `grill-me` skill, loaded with the Skill tool. The skill has fallback rules.
+- `drawio-floorplan`, for the survey and the layout.
+- Web search and web fetch: products, dimensions, prices and paint codes.
+
+Optional:
+
+- `blender-scene`, for a 3D model. Claude Code only.
+- `home-diy-job`, for each installation job.
+- `purchase-research`, for one large purchase.
+- Image input: photos of the room and of reference rooms.
+
+The `/home-design` command runs this skill with the home team personas.
 
 ### humanize
 

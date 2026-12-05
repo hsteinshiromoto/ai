@@ -6,7 +6,7 @@ The personas are agents grouped into teams. Each agent is a [Claude Code subagen
 
 | Directory | Holds |
 | --- | --- |
-| [`agents/`](agents) | Persona subagents, in three teams |
+| [`agents/`](agents) | Persona subagents, in four teams |
 | [`global/`](global) | The global `CLAUDE.md`, the rules for every session |
 | [`commands/`](commands) | Slash commands for the main session |
 | [`skills/`](skills/README.md) | Skills, one folder for each skill |
@@ -19,7 +19,8 @@ The personas are agents grouped into teams. Each agent is a [Claude Code subagen
 | --- | --- | --- |
 | [Product](agents/product-team/README.md) | product-manager, ux-researcher, product-designer, tech-lead, product-analyst, qa-engineer, product-marketing-manager | `docs/product/<feature-slug>/` |
 | [Strategy](agents/strategy-team/README.md) | mckinsey-consultant, bcg-consultant, bain-consultant | `docs/strategy/<engagement-slug>/` |
-| [Engineering](agents/engineering-team/README.md) | solutions-architect, software-architect, delivery-lead, backend-engineer, frontend-engineer, data-engineer, ai-engineer, ml-engineer, devops-engineer, security-engineer, code-reviewer, sentry-triage | `docs/engineering/<change-slug>/` |
+| [Engineering](agents/engineering-team/README.md) | solutions-architect, software-architect, delivery-lead, backend-engineer, frontend-engineer, data-engineer, ai-engineer, ml-engineer, 3d-engineer, devops-engineer, security-engineer, code-reviewer, sentry-triage | `docs/engineering/<change-slug>/` |
+| [Home](agents/home-team/README.md) | interior-designer, handyperson, home-compliance-advisor, with 3d-engineer and code-reviewer | `docs/home/<project-slug>/` |
 
 ## Workflows
 
@@ -35,6 +36,7 @@ A workflow is a runbook for the main Claude Code session, not an agent. Read it,
 | --- | --- |
 | [`/workflow`](commands/workflow.md) | Runs the product and engineering personas through 12 phases, one phase per invocation |
 | [`/design-thinking`](commands/design-thinking.md) | Runs the Stanford d.school 5-stage process on a problem |
+| [`/home-design`](commands/home-design.md) | Runs the home team and the 3d-engineer through a room or whole home design, with renders from Blender |
 | [`/check_prompt`](commands/check_prompt.md) | Scores a prompt against the Claude prompt engineering practices and returns two tables |
 | [`/git`](commands/git.md) | Stages the changed files and writes the commit message |
 | [`/reflect`](commands/reflect.md) | Sends the queued learnings to `~/.claude/rules/` through the `claude-reflect` plugin |
@@ -45,7 +47,7 @@ A command runs in the main session, because only the main session can spawn suba
 
 ## Skills
 
-Fourteen skills live in [`skills/`](skills/README.md), one folder for each. A skill is a folder with a `SKILL.md` file and the files that the skill reads. Claude Code loads a skill when the request matches its `description`.
+Sixteen skills live in [`skills/`](skills/README.md), one folder for each. A skill is a folder with a `SKILL.md` file and the files that the skill reads. Claude Code loads a skill when the request matches its `description`.
 
 They came from `hsteinshiromoto/skills`, which is archived. That repository uses the sha1 object format and this one uses sha256, so git could not fetch the history across. The history up to 2026-12-03 stays readable in the old repository.
 
@@ -85,6 +87,10 @@ home.file.".claude/agents/engineering-team" = {
   source = "${inputs.ai}/agents/engineering-team";
   recursive = true;
 };
+home.file.".claude/agents/home-team" = {
+  source = "${inputs.ai}/agents/home-team";
+  recursive = true;
+};
 home.file.".claude/templates" = {
   source = "${inputs.ai}/templates";
   recursive = true;
@@ -108,7 +114,7 @@ Copy the agent files into the `.claude/agents/` folder of the project. Copy the 
 git clone https://github.com/hsteinshiromoto/ai.git
 cd ai
 mkdir -p ~/.claude/agents ~/.claude/templates ~/.claude/commands ~/.claude/skills
-for f in "$PWD"/agents/product-team/*.md "$PWD"/agents/engineering-team/*.md; do
+for f in "$PWD"/agents/product-team/*.md "$PWD"/agents/engineering-team/*.md "$PWD"/agents/home-team/*.md; do
   [ "$(basename "$f")" = README.md ] && continue
   ln -sf "$f" ~/.claude/agents/
 done
@@ -135,7 +141,7 @@ Use the product-manager agent to write a brief for bulk invoice export.
 
 A subagent cannot call another subagent. The main session runs the team workflow. Each team README gives the workflow and example prompts.
 
-Some agents need an MCP server. The `sentry-triage` agent reads Sentry and writes Jira tickets, so it has no `tools` field and inherits every tool of the session. Connect the Sentry and Atlassian MCP servers before you call it.
+Some agents need an MCP server. The `sentry-triage` agent reads Sentry and writes Jira tickets, so it has no `tools` field and inherits every tool of the session. Connect the Sentry and Atlassian MCP servers before you call it. The `3d-engineer` drives Blender through the MCP for Blender server, so it has no `tools` field either. The `blender-scene` skill gives the setup steps.
 
 ## Add a persona
 
@@ -153,7 +159,7 @@ Some agents need an MCP server. The `sentry-triage` agent reads Sentry and write
 
 `Persona`, `Beliefs`, `How you work`, `Shared workspace`, `When information is missing`, `Reply format`, `Writing style`.
 
-Four personas carry one more, because `/workflow` reads it and branches on it: `software-architect`, `code-reviewer` and `qa-engineer` carry `Verdict`, and `product-manager` carries `Triage`.
+Seven personas carry one more, because a command reads it and branches on it. For `/workflow`: `software-architect`, `code-reviewer` and `qa-engineer` carry `Verdict`, and `product-manager` carries `Triage`. For `/home-design`: `interior-designer`, `handyperson` and `home-compliance-advisor` carry `Verdict`.
 
 Vale checks the prose against the three rules in `styles/STE/`, across every Markdown file in the repository, `skills/` included. Only the filler rule fails the build. Sentence length and passive voice report as warnings.
 

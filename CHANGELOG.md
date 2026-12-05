@@ -2,6 +2,26 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Releases carry a date, not a version number: a Nix flake input pins a commit, so a version number would name nothing.
 
+## 2026-12-06
+
+Home decoration and 3D design. A new home team, two new skills and a new command plan a room or a whole home, and the new `3d-engineer` builds the room in Blender through the MCP for Blender server.
+
+### Added
+
+- `skills/home-decor`: design one room or a whole home in Australia. The user chooses the mode at intake. It gives the brief, style, palette with paint codes, lighting, the layout through `drawio-floorplan`, an optional 3D model, the shopping list, the installation jobs, and for a whole home the room order, trades, strata approvals, budget and time.
+- `skills/blender-scene`: build a 3D scene in a live Blender from scripts. Room shell from the `drawio-floorplan` GLB, keeps check at 10 mm, blockout at real sizes, materials, daylight and lamps, cameras, renders and GLB export. Also a part for 3D printing. Claude Code only. Each script runs from a file, rebuilds one named collection, and does not import `os`, `subprocess`, `socket`, `shutil` or `urllib`. Asset sources follow a fixed order: Poly Haven without asking, then Sketchfab or Poly Pizza with the licence recorded, then a paid generator only after the user says yes to that item.
+- `agents/engineering-team/3d-engineer.md`: Blender scenes, renders, GLB, and all 3D printing work (`print-notes.md`, STL and 3MF, clearances, fit tests). It has no `tools` field, so it inherits the MCP for Blender tools. Every engineering persona and the engineering README list it in the shared workspace table.
+- `agents/home-team/`: `interior-designer`, `handyperson` and `home-compliance-advisor`, with a README. They share `docs/home/<project-slug>/`, and each ends its file with `## Verdict` in a review.
+- `commands/home-design.md`: `/home-design` runs eight phases. Intake, survey, design, script, script review by the `code-reviewer`, render, review by the three home personas, and close.
+
+### Changed
+
+- `skills/home-diy-job`: painting and decor fixings are in scope. New job types for painting (substrate, current paint test, area, sheen) and decor fixings (curtain tracks, heavy mirrors). A paint quantity rule, a paint reference, and lead paint, ventilation and solvent rag warnings.
+- `scripts/validate_agents.py`: the three home personas must carry `## Verdict`, because `/home-design` branches on it.
+- `README.md`, `skills/README.md`, `CLAUDE.md` and `commands/workflow.md` list the new team, skills, command and dependencies. The install snippet links `agents/home-team`.
+
+  The two new skill folders need two lines in `modules/features/home/claude.nix` of `~/.config/nix`, and a rebuild. The `blender` MCP server needs an entry there too.
+
 ## 2026-12-04
 
 A `/grill-me` interview on the repository found fifteen defects. The root one was that the "Update workflow" of `CLAUDE.md` could not be executed: step 3 ran a Vale that was not installed, step 5 ordered a `git push` that `command-guard.sh` denies, and step 6 depended on step 5.
