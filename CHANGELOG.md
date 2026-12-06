@@ -2,6 +2,23 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Releases carry a date, not a version number: a Nix flake input pins a commit, so a version number would name nothing.
 
+## 2026-12-06 (garage)
+
+DIY maintenance of bicycles, e-bikes and cars. Two new skills and a new garage team.
+
+### Added
+
+- `skills/bike-maintenance`: bicycles and e-bikes. Bike facts, grill-me intake, compatibility checks (chain, cassette and freehub, pad shape, rotors, tyres, brake fluid), torque from the maker's documents only, common wear limits, the service log, and e-bike battery safety. Battery and motor internals are "BIKE SHOP". It does not help to change an e-bike speed or power limit.
+- `skills/car-maintenance`: cars in NSW. Car facts, grill-me intake, the NSW check (repairer licence, modifications, ARCtick), the warranty rule under the Australian Consumer Law, specifications from the owner's manual, OBD-II fault finding, disposal, and the service log. Airbags, high-voltage parts, refrigerant, alignment, timing, fuel system and structural work are "WORKSHOP ONLY".
+- `agents/garage-team/`: `bike-mechanic` and `car-mechanic`, with a README. One folder for each vehicle in `docs/garage/<vehicle-slug>/`, with `vehicle.md`, `jobs/` and `service-log.md`.
+
+### Changed
+
+- `README.md`, `skills/README.md` and `CLAUDE.md` list the new team and skills. The install snippet links `agents/garage-team`.
+- `CLAUDE.md`: the skills must not hold the user's tools, vehicles, plates or VINs.
+
+  The two new skill folders need two lines in `modules/features/home/claude.nix` of `~/.config/nix`, and a rebuild.
+
 ## 2026-12-06 (flake)
 
 The repository is now a flake. It gives the MCP for Blender server that `blender-scene` and the `3d-engineer` need.

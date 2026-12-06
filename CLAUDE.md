@@ -54,6 +54,7 @@ A new skill folder needs a new line in `modules/features/home/claude.nix` of `~/
 - When a skill loads another skill, keep fallback rules in the skill that loads it. The name of a skill can be different in claude.ai and in Claude Code. Example: `home-diy-job` loads `anthropic-skills:grill-me` and has its own intake rules for when `grill-me` is not available.
 - `grill-me` holds the output format only. It loads `mattpocock-skills:grilling` for the method. Do not copy the method into `grill-me`.
 - `home-decor` loads `drawio-floorplan`, and it offers `blender-scene`, `home-diy-job` and `purchase-research`. It keeps a fallback rule for each of them.
+- `bike-maintenance` and `car-maintenance` each keep their own copy of the inventory rules of `home-diy-job`. When the user changes those rules in one skill, ask the user if the same change applies to the other two.
 - `blender-scene` works only in Claude Code with the MCP for Blender server. Do not upload it to claude.ai.
 - `purchase-research` Phase 0 has its own copy of the grill-me interview method. When the user changes the method in one skill, ask the user if the same change applies to the other skill.
 
@@ -80,6 +81,7 @@ When the user asks for a change, do steps 1 to 5 in the same turn.
 ## Public content
 
 - Do not commit secrets, tokens, account numbers, home addresses, private phone numbers or family details.
+- Do not put the user's tools, vehicles, registration plates or VINs in a skill. Keep the skills generic.
 - Do not put the user's tools in `skills/home-diy-job`. The tool list is in the private repository `hsteinshiromoto/inventory`. Add a new tool there as a card.
 
 ## claude.ai copies

@@ -8,8 +8,10 @@ These skills lived in `hsteinshiromoto/skills` until 2026-12-03. That repository
 
 | Skill | Use it for | Main dependencies |
 |---|---|---|
+| [`car-maintenance`](car-maintenance/SKILL.md) | Plan a DIY car service or repair in NSW: specifications from the manual, parts by vehicle, tools, torque, safety, workshop-only check, NSW and warranty rules, steps, time, cost and the service log. | `grill-me` skill, web search, private `inventory` repository |
 | [`code_reviewer`](code_reviewer/SKILL.md) | Review the quality of code after you write it or change it. | None |
 | [`coding-standards`](coding-standards/SKILL.md) | The user's conventions: Unix philosophy, implementation style, Python rules, git branch names and a new `.gitignore`. | `sanity-check` skill, `uv`, `ruff` |
+| [`bike-maintenance`](bike-maintenance/SKILL.md) | Plan a DIY bicycle or e-bike service or repair in Australia: compatibility, parts, tools, torque, safety, steps, time, cost, suppliers and the service log. | `grill-me` skill, web search, private `inventory` repository |
 | [`blender-scene`](blender-scene/SKILL.md) | Build a 3D scene in a live Blender from scripts: room from a floor plan, furniture, materials, light, renders, GLB, or a part for 3D printing. Claude Code only. | MCP for Blender server and add-on, `uvx` |
 | [`drawio-floorplan`](drawio-floorplan/SKILL.md) | Draw an architectural floor plan to scale in draw.io, check it against a brief, edit it with locks, or export it to PDF, DXF or GLB. | Python 3, draw.io |
 | [`grill-me`](grill-me/SKILL.md) | A relentless interview that sharpens a plan or a design. Each question is an AskUserQuestion dialog. | `mattpocock-skills:grilling`, AskUserQuestion tool |
@@ -29,7 +31,7 @@ These skills lived in `hsteinshiromoto/skills` until 2026-12-03. That repository
 
 ### The grill-me skill
 
-`home-diy-job` and `home-decor` load the `grill-me` skill for their intake interviews. Each has its own fallback rules. `grill-me` is in this repository.
+`home-diy-job`, `home-decor`, `bike-maintenance` and `car-maintenance` load the `grill-me` skill for their intake interviews. Each has its own fallback rules. `grill-me` is in this repository.
 
 - `grill-me` asks each question in an AskUserQuestion dialog with three options and a free-text answer.
 - `grill-me` holds the output format only. It loads `mattpocock-skills:grilling` for the method: a design tree, worked in rounds. Install the mattpocock skills plugin, or `grill-me` has the format and no method.
@@ -102,6 +104,19 @@ Required:
 - `Handover.md`, beside `SKILL.md`. It is the template, and the skill stops when it is absent.
 
 The hook form of the skill is `handover.sh`. `~/.config/nix` registers it on `SessionEnd` and `PreCompact`. The skill also runs on its own as `/handover`.
+
+### bike-maintenance and car-maintenance
+
+Required:
+
+- The `grill-me` skill, loaded with the Skill tool. Each skill has fallback rules.
+- Web search and web fetch: owner's manuals, dealer manuals, compatibility charts, torque values, NSW rules and supplier prices.
+- Read access to the private repository `hsteinshiromoto/inventory`, by the same methods as `home-diy-job`. Without access, each skill asks the user for their tools in the intake.
+
+Optional:
+
+- Image input: photos of parts, labels, warning lights and tyre sidewalls.
+- A project folder, for the service log in `docs/garage/<vehicle-slug>/`. The `bike-mechanic` and `car-mechanic` agents of the garage team use the same folder.
 
 ### home-diy-job
 
@@ -197,6 +212,7 @@ No external tool.
 Some skills contain content for one user. Change this content before another person uses them.
 
 - `home-diy-job`: NSW rules and suppliers, and the name of the private repository that holds the user's tools (`hsteinshiromoto/inventory`). The tool list is not in this repository.
+- `bike-maintenance` and `car-maintenance`: Australian and NSW rules and suppliers, and the name of the private repository that holds the user's tools.
 - `purchase-research`: the "Who this is for" section, Australian retailers, AUD and Australian English.
 - `coding-standards`: the user's own conventions, and the URL of the user's `.gitignore` base.
 - `jira` and `mr`: the Jira site, the project key and the assignee are placeholders, because this repository is public. Set `<your-site>`, `<PROJECT>` and `<your-email>` before you use these two skills.

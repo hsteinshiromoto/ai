@@ -6,7 +6,7 @@ The personas are agents grouped into teams. Each agent is a [Claude Code subagen
 
 | Directory | Holds |
 | --- | --- |
-| [`agents/`](agents) | Persona subagents, in four teams |
+| [`agents/`](agents) | Persona subagents, in five teams |
 | [`global/`](global) | The global `CLAUDE.md`, the rules for every session |
 | [`commands/`](commands) | Slash commands for the main session |
 | [`skills/`](skills/README.md) | Skills, one folder for each skill |
@@ -21,6 +21,7 @@ The personas are agents grouped into teams. Each agent is a [Claude Code subagen
 | [Strategy](agents/strategy-team/README.md) | mckinsey-consultant, bcg-consultant, bain-consultant | `docs/strategy/<engagement-slug>/` |
 | [Engineering](agents/engineering-team/README.md) | solutions-architect, software-architect, delivery-lead, backend-engineer, frontend-engineer, data-engineer, ai-engineer, ml-engineer, 3d-engineer, devops-engineer, security-engineer, code-reviewer, sentry-triage | `docs/engineering/<change-slug>/` |
 | [Home](agents/home-team/README.md) | interior-designer, handyperson, home-compliance-advisor, with 3d-engineer and code-reviewer | `docs/home/<project-slug>/` |
+| [Garage](agents/garage-team/README.md) | bike-mechanic, car-mechanic | `docs/garage/<vehicle-slug>/` |
 
 ## Workflows
 
@@ -47,7 +48,7 @@ A command runs in the main session, because only the main session can spawn suba
 
 ## Skills
 
-Sixteen skills live in [`skills/`](skills/README.md), one folder for each. A skill is a folder with a `SKILL.md` file and the files that the skill reads. Claude Code loads a skill when the request matches its `description`.
+Eighteen skills live in [`skills/`](skills/README.md), one folder for each. A skill is a folder with a `SKILL.md` file and the files that the skill reads. Claude Code loads a skill when the request matches its `description`.
 
 They came from `hsteinshiromoto/skills`, which is archived. That repository uses the sha1 object format and this one uses sha256, so git could not fetch the history across. The history up to 2026-12-03 stays readable in the old repository.
 
@@ -89,6 +90,10 @@ home.file.".claude/agents/engineering-team" = {
 };
 home.file.".claude/agents/home-team" = {
   source = "${inputs.ai}/agents/home-team";
+  recursive = true;
+};
+home.file.".claude/agents/garage-team" = {
+  source = "${inputs.ai}/agents/garage-team";
   recursive = true;
 };
 home.file.".claude/templates" = {
@@ -140,7 +145,7 @@ Copy the agent files into the `.claude/agents/` folder of the project. Copy the 
 git clone https://github.com/hsteinshiromoto/ai.git
 cd ai
 mkdir -p ~/.claude/agents ~/.claude/templates ~/.claude/commands ~/.claude/skills
-for f in "$PWD"/agents/product-team/*.md "$PWD"/agents/engineering-team/*.md "$PWD"/agents/home-team/*.md; do
+for f in "$PWD"/agents/product-team/*.md "$PWD"/agents/engineering-team/*.md "$PWD"/agents/home-team/*.md "$PWD"/agents/garage-team/*.md; do
   [ "$(basename "$f")" = README.md ] && continue
   ln -sf "$f" ~/.claude/agents/
 done
